@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: monospace;
+            background-color: #111;
+            color: #0f0;
+            margin: 0;
+            padding: 12px;
+            min-width: 300px;
+            max-width: 300px;
+        }
+        h1 {
+            color: #f00;
+            font-size: 1.2em;
+            margin: 0 0 8px 0;
+            text-align: center;
+        }
+        .subtitle {
+            color: #888;
+            font-size: 0.8em;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .stats {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .platform {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 8px 12px;
+            background: #222;
+        }
+        .platform-name {
+            font-weight: bold;
+        }
+        .platform-time {
+            font-size: 1.1em;
+        }
+        .done {
+            color: #0f0;
+            text-shadow: 0 0 3px #0f0;
+        }
+        .pending {
+            color: #f90;
+        }
+        .error {
+            color: #f00;
+            text-align: center;
+            padding: 10px;
+        }
+        .loading {
+            text-align: center;
+            color: #888;
+            padding: 10px;
+        }
+        .footer {
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px dashed #555;
+            color: #aaa;
+            font-size: 0.7em;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>👁️ X.A.N.A.</h1>
+    <div class="subtitle">Estado de Humillación</div>
+    
+    <div class="stats" id="stats-container">
+        <div class="loading" id="loading">Cargando datos...</div>
+    </div>
+    
+    <div class="footer">
+        Actualizado: <span id="last-update">--:--</span><br>
+        <small>Daemon en localhost:9998</small>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

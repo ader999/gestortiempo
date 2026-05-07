@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "X.A.N.A. Rastreador de Productividad",
+  "version": "1.0.1",
+  "description": "El ojo que todo lo ve. Mide el tiempo de estudio real y lo envía al núcleo.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.duolingo.com/*",
+    "*://duolingo.com/*",
+    "*://*.coddy.tech/*",
+    "*://coddy.tech/*",
+    "*://*.epizoden.com/*",
+    "*://epizoden.com/*",
+    "*://*.edclub.com/*",
+    "*://edclub.com/*",
+    "*://*.typingclub.com/*",
+    "*://typingclub.com/*",
+    "*://localhost:*/*",
+    "*://127.0.0.1:*/*",
+    "http://127.0.0.1:9998/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.duolingo.com/*",
+        "*://duolingo.com/*",
+        "*://*.coddy.tech/*",
+        "*://coddy.tech/*",
+        "*://*.epizoden.com/*",
+        "*://epizoden.com/*",
+        "*://*.edclub.com/*",
+        "*://edclub.com/*",
+        "*://*.typingclub.com/*",
+        "*://typingclub.com/*",
+        "*://localhost:*/*",
+        "*://127.0.0.1:*/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_title": "Estado de X.A.N.A.",
+    "default_popup": "popup.html"
+  }
+}
