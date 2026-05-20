@@ -17,6 +17,7 @@ var (
 	appConfig       *Config
 	systemLocked    bool
 	lastEnforcerRun time.Time
+	dashboardTmpl   *template.Template
 )
 
 // Datos que pasaremos a la plantilla HTML
@@ -238,14 +239,8 @@ func handleDashboard(w http.ResponseWriter, r *http.Request) {
 		},
 	}
 
-	tmpl, err := template.New("dashboard").Parse(dashboardHTML)
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-		return
-	}
-
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	_ = tmpl.Execute(w, data)
+	_ = dashboardTmpl.Execute(w, data)
 }
 
 func handleStats(w http.ResponseWriter, r *http.Request) {
@@ -929,6 +924,6 @@ var fm = template.FuncMap{
 }
 
 func init() {
-	// Re-inicializar plantillas para inyectar la función auxiliar
-	template.Must(template.New("dashboard").Funcs(fm).Parse(dashboardHTML))
+	// Inicializar plantilla global con la función auxiliar inyectada
+	dashboardTmpl = template.Must(template.New("dashboard").Funcs(fm).Parse(dashboardHTML))
 }
