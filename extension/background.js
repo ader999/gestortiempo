@@ -90,7 +90,20 @@ async function updateOpenTabs() {
             
             if (response.ok) {
                 const result = await response.json();
-                console.log(`[X.A.N.A.] Daemon bloqueó ${result.blocked_count} dominios no productivos`);
+                console.log(`[X.A.N.A.] Estado de bloqueo del Daemon: ${result.should_lock}`);
+                
+                if (result.should_lock && result.blocked_domains && result.blocked_domains.length > 0) {
+                    for (const tab of activeTabs) {
+                        const tabUrl = tab.url.toLowerCase();
+                        for (const blocked of result.blocked_domains) {
+                            if (tabUrl.includes(blocked)) {
+                                console.warn(`[X.A.N.A.] Procrastinación detectada en pestaña ${tab.id} (${blocked}). Redirigiendo...`);
+                                chrome.tabs.update(tab.id, { url: "http://127.0.0.1:9998/" });
+                                break;
+                            }
+                        }
+                    }
+                }
                 lastTabUpdate = now;
             }
         }

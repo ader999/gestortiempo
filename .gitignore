@@ -1,0 +1,11 @@
+# Go Compiled Binaries
+daemon/xana-daemon
+
+# SQLite Databases & logs
+daemon/xana_records.db
+daemon/xana_records.db-shm
+daemon/xana_records.db-wal
+xana_records.db
+*.db
+*.db-shm
+*.db-wal

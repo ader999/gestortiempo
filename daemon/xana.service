@@ -1,0 +1,15 @@
+[Unit]
+Description=X.A.N.A. Daemon - Time Tracker and Enforcer
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/overader/Projects/Python/gestortiempo/daemon
+ExecStart=/home/overader/Projects/Python/gestortiempo/daemon/xana-daemon
+Restart=always
+RestartSec=5
+Environment=HOME=/home/overader
+
+[Install]
+WantedBy=multi-user.target
